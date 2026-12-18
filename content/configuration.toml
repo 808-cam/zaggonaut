@@ -2,7 +2,7 @@
 # we need to prefix all configuration keys with an underscore.
 
 [_.site]
-baseUrl = "new-site.808camera.workers.dev"
+baseUrl = "https://new-site.808camera.workers.dev"
 
 [_.globalMeta]
 title = "blur archives"
