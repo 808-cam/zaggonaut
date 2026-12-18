@@ -210,3 +210,47 @@
     font-variation-settings: "opsz" 72;
   }
 }
+/* === EARLY-2000S JAPANESE TECH / STUDIO GEAR THEME === */
+@import url('https://googleapis.com');
+
+:root {
+  /* Anodized Silver-Aluminum Light Mode */
+  --bg-color: #e4e6e9 !important;
+  --text-color: #14171c !important;
+  --accent-color: #1b4dff !important;
+}
+
+.dark {
+  /* Rackmount Charcoal-Slate Dark Mode */
+  --bg-color: #16181d !important;
+  --text-color: #e6e9ef !important;
+  --accent-color: #4d7cff !important;
+}
+
+body {
+  font-family: 'IBM Plex Mono', monospace !important;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, nav a, header a {
+  font-family: 'Space Grotesk', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+* {
+  border-radius: 0px !important;
+}
+
+article, .card {
+  border: 1px solid rgba(110, 120, 135, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+img {
+  border: 1px solid rgba(110, 120, 135, 0.55);
+}
+
+a:hover {
+  color: #ff3b30 !important;
+}
