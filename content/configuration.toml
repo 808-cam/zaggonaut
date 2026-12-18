@@ -5,8 +5,8 @@
 baseUrl = "https://new-site.808camera.workers.dev"
 
 [_.globalMeta]
-title = "blur archives"
-description = "visual archive, art/thoughts/sketches, & notes"
+title = "Blur Archives"
+description = "visuals/art/thoughts/sketches, & notes"
 longDescription = ""
 cardImage = "https://zaggonaut.dev/michael-dam-unsplash.webp"
 keywords = ["web development", "design", "technology"]
