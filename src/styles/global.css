@@ -325,3 +325,38 @@ html,
 body {
   background-color: #eae3d2 !important;
 }
+/* Force Vertical Elliptical (Tall Oval) Profile Image */
+img[src*="IMG_1796"],
+img[alt*="Profile Image"] {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+
+  aspect-ratio: auto !important;
+  width: 150px !important;
+  min-width: 150px !important;
+  max-width: 150px !important;
+  height: 250px !important;
+  min-height: 250px !important;
+  max-height: 250px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  display: block !important;
+}
+
+div:has(> img[src*="IMG_1796"]),
+div:has(> img[alt*="Profile Image"]) {
+  aspect-ratio: auto !important;
+  width: 150px !important;
+  min-width: 150px !important;
+  max-width: 150px !important;
+  height: 250px !important;
+  min-height: 250px !important;
+  max-height: 250px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
