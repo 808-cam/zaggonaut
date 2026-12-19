@@ -211,23 +211,22 @@
   }
 }
 /* === EARLY-2000S JAPANESE TECH / STUDIO GEAR THEME === */
-@import url('https://googleapis.com');
-
 :root {
-  /* Anodized Silver-Aluminum Light Mode */
-  --bg-color: #e4e6e9 !important;
+  --color-zag-light: #eae3d2;
+  --bg-color: #eae3d2 !important;
   --text-color: #14171c !important;
   --accent-color: #1b4dff !important;
 }
 
 .dark {
-  /* Rackmount Charcoal-Slate Dark Mode */
   --bg-color: #16181d !important;
   --text-color: #e6e9ef !important;
   --accent-color: #4d7cff !important;
 }
 
+html,
 body {
+  background-color: #eae3d2 !important;
   font-family: 'IBM Plex Mono', monospace !important;
   letter-spacing: -0.01em;
 }
@@ -274,26 +273,7 @@ a * {
   animation: call-me-blink 0.8s steps(1) infinite !important;
 }
 
-/* Make the main profile image borderless */
-img[alt*="Profile Image"],
-main img:first-of-type {
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  --tw-ring-shadow: 0 0 #0000 !important;
-  --tw-ring-offset-shadow: 0 0 #0000 !important;
-}
-/* Match site background to the warm off-white tone in IMG_1796.jpeg */
-:root {
-  --color-zag-light: #eae3d2;
-}
-
-html,
-body {
-  background-color: #eae3d2 !important;
-}
-
-/* Force Vertical Elliptical (Tall Oval) Profile Image */
+/* Force Vertical Elliptical (Tall Oval) Borderless Profile Image */
 img[src*="IMG_1796"],
 img[alt*="Profile Image"],
 main img:first-of-type {
@@ -329,7 +309,3 @@ div:has(> img[alt*="Profile Image"]) {
   box-shadow: none !important;
   overflow: hidden !important;
 }
-
- 
-  
-
