@@ -53,5 +53,7 @@ noProjects = "No projects found."
 
 [_.menu]
 home = "/"
-projects = "/projects"
+visuals = "/visuals" 
 blog = "/blog"
+sketches = "/sketches"
+projects = "/projects"
