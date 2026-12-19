@@ -8,11 +8,11 @@ baseUrl = "https://new-site.808camera.workers.dev"
 title = "Blur Archives"
 description = "visuals/art/thoughts/sketches, & notes"
 longDescription = ""
-cardImage = "https://new-site.808camera.workers.dev"
+cardImage = "https://new-site.808camera.workers.dev/"/IMG_1796.jpeg"
 keywords = ["web development", "design", "technology"]
 
 [_.blogMeta]
-title = "Zaggonaut Blog"
+title = "notes"
 description = "Practical wisdom, unfiltered thoughts, and hot takes."
 longDescription = "Web development, tech trends, and the occasional programming mishap."
 cardImage = "https://new-site.808camera.workers.dev"
