@@ -266,3 +266,27 @@ button,
 [role="button"] {
   cursor: crosshair;
 }
+/* Make the main profile image borderless */
+img[alt*="Profile Image"],
+main img:first-of-type {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+/* Make the main profile image borderless & elliptical */
+img[alt*="Profile Image"],
+main img:first-of-type {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+
+  /* Horizontal oval shape */
+  width: 240px !important;
+  height: 150px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
