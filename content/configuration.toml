@@ -6,7 +6,7 @@ baseUrl = "https://new-site.808camera.workers.dev"
 
 [_.globalMeta]
 title = "Blur Archives"
-description = "visuals/art/thoughts/sketches, & notes"
+description = ""
 longDescription = ""
 cardImage = "https://new-site.808camera.workers.dev/IMG_1796.jpeg"
 keywords = ["web development", "design", "technology"]
@@ -33,7 +33,7 @@ cardImage = "https://new-site.808camera.workers.dev/IMG_1796.jpeg"
 
 [_.hero]
 title = "blur archives"
-subtitle = "digital archive"
+subtitle = ""
 image = "https://new-site.808camera.workers.dev/IMG_1796.jpeg"
 ctaText = "View Projects"
 ctaUrl = "/projects"
