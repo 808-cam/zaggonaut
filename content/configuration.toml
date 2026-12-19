@@ -19,14 +19,14 @@ cardImage = "https://new-site.808camera.workers.dev/IMG_1796.jpeg"
 keywords = ["web development", "design", "technology"]
 
 [_.projectMeta]
-title = "Zaggonaut Projects"
+title = ""
 description = "A list of my web development projects and developer tools."
 longDescription = "All of my projects, including both frontend and full-stack applications."
 cardImage = "https://new-site.808camera.workers.dev/IMG_1796.jpeg"
 keywords = ["web development", "design", "technology"]
 
 [_.notFoundMeta]
-title = "Zaggonaut 404"
+title = ""
 description = "The page you are looking for does not exist."
 longDescription = "The page you are looking for does not exist. Maybe it never existed. Spooky."
 cardImage = "https://new-site.808camera.workers.dev/IMG_1796.jpeg"
@@ -39,7 +39,7 @@ ctaText = "View Projects"
 ctaUrl = "/projects"
 
 [_.personal]
-name = "Zaggonaut"
+name = ""
 githubProfile = "https://github.com/RATIU5/zaggonaut"
 twitterProfile = "https://twitter.com"
 linkedinProfile = "https://linkedin.com/"
