@@ -316,3 +316,12 @@ div:has(> img[alt*="Profile Image"]) {
   border: none !important;
   box-shadow: none !important;
 }
+/* Match site background to the warm off-white tone in IMG_1796.jpeg */
+:root {
+  --color-zag-light: #eae3d2;
+}
+
+html,
+body {
+  background-color: #eae3d2 !important;
+}
