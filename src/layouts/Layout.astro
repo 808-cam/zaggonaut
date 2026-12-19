@@ -36,7 +36,39 @@ import "../styles/global.css";
       window.localStorage.setItem("theme", theme);
     </script>
     <slot name="head" />
+        <style is:global>
+      html,
+      body,
+      a,
+      button,
+      [role="button"] {
+        cursor: url("/gem-1.svg") 12 3, pointer !important;
+      }
+
+      html,
+      body {
+        background-color: #eae3d2 !important;
+        font-family: "IBM Plex Mono", monospace !important;
+      }
+
+      a:hover {
+        color: #ff3b30 !important;
+      }
+
+      main img {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+        width: 150px !important;
+        height: 250px !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+      }
+    </style>
+
   </head>
+  
   <body class="zag-bg zag-text zag-transition font-mono">
     <Header />
     <main>
