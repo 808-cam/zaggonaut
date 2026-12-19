@@ -206,30 +206,3 @@
   }
 }
 
-/* === CUSTOM BLUR ARCHIVES STYLES === */
-html,
-body {
-  background-color: #eae3d2 !important;
-  font-family: "IBM Plex Mono", monospace !important;
-  cursor: url("/cursor-1.svg") 3 3, pointer !important;
-}
-
-a,
-button {
-  cursor: url("/cursor-1.svg") 3 3, pointer !important;
-}
-
-a:hover {
-  color: #ff3b30 !important;
-}
-
-main img {
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  aspect-ratio: auto !important;
-  width: 150px !important;
-  height: 250px !important;
-  object-fit: cover !important;
-  border-radius: 50% !important;
-}
