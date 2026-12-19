@@ -290,3 +290,29 @@ main img:first-of-type {
   object-fit: cover !important;
   border-radius: 50% !important;
 }
+/* Vertical borderless elliptical (oval) shape */
+img[src*="IMG_1796"],
+img[alt*="Profile Image"] {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+
+  aspect-ratio: auto !important;
+  width: 155px !important;
+  height: 260px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+
+div:has(> img[src*="IMG_1796"]),
+div:has(> img[alt*="Profile Image"]) {
+  aspect-ratio: auto !important;
+  width: 155px !important;
+  height: 260px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  box-shadow: none !important;
+}
