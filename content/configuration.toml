@@ -8,7 +8,7 @@ baseUrl = "https://new-site.808camera.workers.dev"
 title = "Blur Archives"
 description = "visuals/art/thoughts/sketches, & notes"
 longDescription = ""
-cardImage = "https://new-site.808camera.workers.dev/"/IMG_1796.jpeg"
+cardImage = "https://new-site.808camera.workers.dev/IMG_1796.jpeg"
 keywords = ["web development", "design", "technology"]
 
 [_.blogMeta]
