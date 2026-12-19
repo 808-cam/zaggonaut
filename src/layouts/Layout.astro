@@ -11,13 +11,11 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link rel="preconnect" href="https://bunny.net" />
     <link
-      href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,400i,500,500i,600,600i,700,700i"
+      href="https://bunny.net"
       rel="stylesheet"
     />
-
-    <!-- Theme detection script - runs before page renders -->
     <script is:inline>
       const theme = (() => {
         if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
@@ -37,39 +35,7 @@ import "../styles/global.css";
 
       window.localStorage.setItem("theme", theme);
     </script>
-
     <slot name="head" />
-
-    <style is:global>
-      html,
-      body,
-      a,
-      button,
-      [role="button"] {
-        cursor: url("/gem-1.svg") 12 3, pointer !important;
-      }
-
-      html,
-      body {
-        background-color: #eae3d2 !important;
-        font-family: "IBM Plex Mono", monospace !important;
-      }
-
-      a:hover {
-        color: #ff3b30 !important;
-      }
-
-      main img {
-        border: none !important;
-        outline: none !important;
-        box-shadow: none !important;
-        aspect-ratio: auto !important;
-        width: 150px !important;
-        height: 250px !important;
-        object-fit: cover !important;
-        border-radius: 50% !important;
-      }
-    </style>
   </head>
   <body class="zag-bg zag-text zag-transition font-mono">
     <Header />
@@ -77,17 +43,5 @@ import "../styles/global.css";
       <slot />
     </main>
     <Footer />
-
-    <script is:inline>
-      let gemFrame = 1;
-      setInterval(() => {
-        gemFrame = gemFrame === 1 ? 2 : 1;
-        document.documentElement.style.setProperty(
-          "cursor",
-          `url("/gem-${gemFrame}.svg") 12 3, pointer`,
-          "important"
-        );
-      }, 450);
-    </script>
   </body>
 </html>
