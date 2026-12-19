@@ -42,12 +42,14 @@ import "../styles/global.css";
     <slot name="head" />
 
     <style is:global>
+      /* Shining Gold Gem Cursor (Inline SVG so it never fails to load) */
+      *,
       html,
       body,
       a,
       button,
       [role="button"] {
-        cursor: url("/gem-1.svg") 12 3, pointer !important;
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto !important;
       }
 
       html,
@@ -58,20 +60,68 @@ import "../styles/global.css";
         overflow-x: hidden;
       }
 
-      /* Center "blur archives" hero title and apply super retro 8-bit pixel font */
+      /* Stack Hero Container Vertically: Oval Media on Top, Title Centered Below */
+      main section:first-of-type > div,
+      main section:first-of-type {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+      }
+
+      /* Horizontal Elliptical Media (Image or Looping Video) Centered Above Title */
+      main img:first-of-type,
+      main video.hero-oval-video {
+        order: -1 !important;
+        position: static !important;
+        animation: none !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+
+        /* Horizontal Ellipse Dimensions */
+        width: 250px !important;
+        min-width: 250px !important;
+        max-width: 250px !important;
+        height: 150px !important;
+        min-height: 150px !important;
+        max-height: 150px !important;
+
+        object-fit: cover !important;
+        border-radius: 50% !important;
+        margin: 0 auto 1.5rem auto !important;
+        display: block !important;
+      }
+
+      /* Ensure wrapper around image doesn't clip it into a square or push it sideways */
+      div:has(> img[src*="IMG_1796"]),
+      div:has(> img[alt*="Profile Image"]) {
+        order: -1 !important;
+        aspect-ratio: auto !important;
+        width: 250px !important;
+        height: 150px !important;
+        border-radius: 50% !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 auto 1.5rem auto !important;
+        overflow: hidden !important;
+      }
+
+      /* Center "blur archives" hero title in super retro pixel font */
       main h1 {
         font-family: "Press Start 2P", monospace !important;
         text-align: center !important;
         width: 100% !important;
         display: block !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
+        margin: 0 auto !important;
         letter-spacing: 0.06em !important;
         line-height: 1.5 !important;
         text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.18) !important;
       }
 
-      /* Center the subtitle directly underneath "blur archives" */
+      /* Center subtitle directly below title */
       main h1 + p,
       main h1 + h2 {
         font-family: "Press Start 2P", monospace !important;
@@ -79,9 +129,7 @@ import "../styles/global.css";
         text-align: center !important;
         width: 100% !important;
         display: block !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        margin-top: 1rem !important;
+        margin: 1rem auto 0 auto !important;
       }
 
       h2,
@@ -95,37 +143,6 @@ import "../styles/global.css";
       a:hover {
         color: #ff3b30 !important;
       }
-
-      @keyframes slow-drift {
-        0% {
-          left: -40px;
-        }
-        50% {
-          left: calc(100vw - 110px);
-        }
-        100% {
-          left: -40px;
-        }
-      }
-
-      main img {
-        border: none !important;
-        outline: none !important;
-        box-shadow: none !important;
-        aspect-ratio: auto !important;
-        width: 150px !important;
-        height: 250px !important;
-        object-fit: cover !important;
-        border-radius: 50% !important;
-
-        /* Float upright in front of "blur archives" title and drift very slowly */
-        position: fixed !important;
-        top: 110px !important;
-        left: -40px;
-        z-index: 50 !important;
-        pointer-events: none !important;
-        animation: slow-drift 32s linear infinite !important;
-      }
     </style>
   </head>
   <body class="zag-bg zag-text zag-transition font-mono">
@@ -136,16 +153,13 @@ import "../styles/global.css";
     <Footer />
 
     <script is:inline>
-      let gemFrame = 1;
+      const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
+      const gem2 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23fde047' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23ffffff'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23facc15'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fef9c3'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto`;
+      let shine = false;
       setInterval(() => {
-        gemFrame = gemFrame === 1 ? 2 : 1;
-        document.documentElement.style.setProperty(
-          "cursor",
-          `url("/gem-${gemFrame}.svg") 12 3, pointer`,
-          "important"
-        );
+        shine = !shine;
+        document.body.style.setProperty("cursor", shine ? gem2 : gem1, "important");
       }, 450);
     </script>
   </body>
 </html>
-
