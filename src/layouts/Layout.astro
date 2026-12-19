@@ -11,9 +11,10 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://bunny.net" />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link
-      href="https://bunny.net"
+      href="https://googleapis.com"
       rel="stylesheet"
     />
 
@@ -52,8 +53,43 @@ import "../styles/global.css";
       html,
       body {
         background-color: #eae3d2 !important;
-        font-family: "IBM Plex Mono", monospace !important;
+        font-family: "VT323", monospace !important;
+        font-size: 1.2rem;
         overflow-x: hidden;
+      }
+
+      /* Center "blur archives" hero title and apply super retro 8-bit pixel font */
+      main h1 {
+        font-family: "Press Start 2P", monospace !important;
+        text-align: center !important;
+        width: 100% !important;
+        display: block !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        letter-spacing: 0.06em !important;
+        line-height: 1.5 !important;
+        text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.18) !important;
+      }
+
+      /* Center the subtitle directly underneath "blur archives" */
+      main h1 + p,
+      main h1 + h2 {
+        font-family: "Press Start 2P", monospace !important;
+        font-size: 0.85rem !important;
+        text-align: center !important;
+        width: 100% !important;
+        display: block !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 1rem !important;
+      }
+
+      h2,
+      h3,
+      nav a,
+      header a {
+        font-family: "Press Start 2P", monospace !important;
+        font-size: 0.8rem !important;
       }
 
       a:hover {
@@ -112,3 +148,4 @@ import "../styles/global.css";
     </script>
   </body>
 </html>
+
