@@ -1,67 +1,272 @@
 ---
-import { getCollection } from "astro:content";
-import Section from "../components/common/Section.astro";
-import FeaturedArticles from "../components/home/FeaturedArticles.astro";
-import FeaturedProjects from "../components/home/FeaturedProjects.astro";
-import Hero from "../components/home/Hero.astro";
-import Layout from "../layouts/Layout.astro";
 import { getConfigurationCollection } from "../lib/utils";
+import "../styles/global.css";
 
 const { data: config } = await getConfigurationCollection();
-
-const featuredProjects = (
-	await getCollection("project", (e) => e.data.featured)
-).map((e) => ({
-	...e.data,
-  url: `/projects/${e.data.slug}`,
-}));
-const featuredArticles = (
-	await getCollection("blog", (e) => e.data.featured)
-).map((e) => ({
-	...e.data,
-  url: `/blog/${e.data.slug}`,
-}));
 ---
 
-<Layout>
-  <Fragment slot="head">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{config.globalMeta.title}</title>
-    <meta
-      name="description"
-      content={config.globalMeta.longDescription ?? config.globalMeta.description}
+    <meta name="description" content={config.globalMeta.description} />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
     />
-    <meta property="og:title" content={config.globalMeta.title} />
-    <meta
-      property="og:description"
-      content={config.globalMeta.description}
-    />
-    {config.globalMeta.keywords && (
-      <meta name="keywords" content={config.globalMeta.keywords.join(", ")} />
-    )}
-    {config.globalMeta.cardImage && (
-      <meta property="og:image" content={config.globalMeta.cardImage} />
-    )}
-    <meta property="og:url" content={config.site.baseUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={config.globalMeta.title} />
-    <meta
-      name="twitter:description"
-      content={config.globalMeta.description}
-    />
-    {config.globalMeta.cardImage && (
-      <meta name="twitter:image" content={config.globalMeta.cardImage} />
-    )}
-    <meta http-equiv="content-language" content="en" />
-    <meta name="language" content="English" />
-    <link rel="canonical" href={config.site.baseUrl} />
-  </Fragment>
-  <Section class="my-16">
-    <Hero />
-  </Section>
-  <Section>
-    <FeaturedProjects featuredProjects={featuredProjects} />
-  </Section>
-  <Section>
-    <FeaturedArticles featuredArticles={featuredArticles} />
-  </Section>
-</Layout>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Shining Gold Gem Cursor */
+      html,
+      body,
+      a {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem 1rem 1.25rem;
+        background: linear-gradient(180deg, #ead8db 0%, #f3e8e6 65%, #e5d2d6 100%);
+        font-family: "Press Start 2P", monospace;
+        color: #1f1916;
+      }
+
+      .tv-wrapper {
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 580px;
+      }
+
+      /* Rabbit-Ear Antennas */
+      .antennas {
+        position: relative;
+        width: 220px;
+        height: 26px;
+      }
+
+      .antenna-left {
+        position: absolute;
+        bottom: 0;
+        left: 22px;
+        width: 82px;
+        height: 6px;
+        background: linear-gradient(180deg, #ffffff, #a8a29e);
+        border: 2px solid #57534e;
+        border-radius: 4px;
+        transform: rotate(-4deg);
+      }
+
+      .antenna-right {
+        position: absolute;
+        bottom: 2px;
+        right: 18px;
+        width: 88px;
+        height: 6px;
+        background: linear-gradient(180deg, #ffffff, #a8a29e);
+        border: 2px solid #57534e;
+        border-radius: 4px;
+        transform: rotate(7deg);
+      }
+
+      /* Cream Retro TV Outer Cabinet */
+      .tv-cabinet {
+        width: 100%;
+        background: linear-gradient(145deg, #f6eedc 0%, #e6d8be 100%);
+        border: 4px solid #cbb99a;
+        border-radius: 28px;
+        padding: 22px;
+        box-shadow:
+          0 24px 45px rgba(82, 54, 42, 0.22),
+          inset 0 4px 8px rgba(255, 255, 255, 0.85),
+          inset 0 -6px 12px rgba(173, 152, 120, 0.45);
+      }
+
+      /* Curved Burnt-Orange CRT Glass Screen */
+      .tv-screen {
+        position: relative;
+        width: 100%;
+        min-height: 360px;
+        border-radius: 36px / 28px;
+        background: radial-gradient(circle at 50% 38%, #ff6a1a 0%, #e0480c 68%, #9e2a04 100%);
+        border: 6px solid #3d2419;
+        box-shadow:
+          inset 0 0 38px rgba(45, 12, 2, 0.75),
+          inset -14px -14px 28px rgba(255, 190, 120, 0.22);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2.25rem 1.5rem;
+        overflow: hidden;
+      }
+
+      /* Glossy Curved CRT Glass Highlight */
+      .tv-screen::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        right: 18px;
+        width: 42%;
+        height: 65%;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 65%);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      /* Subtle Retro Scanlines Inside Screen */
+      .tv-screen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 0px,
+          rgba(0, 0, 0, 0) 2px,
+          rgba(35, 10, 0, 0.14) 3px,
+          rgba(35, 10, 0, 0.14) 4px
+        );
+        pointer-events: none;
+      }
+
+      /* Horizontal Elliptical Media Frame */
+      .oval-media {
+        position: relative;
+        z-index: 2;
+        width: 240px;
+        height: 145px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(255, 238, 204, 0.75);
+        box-shadow: 0 8px 20px rgba(48, 12, 0, 0.45);
+        margin-bottom: 1.75rem;
+        display: block;
+      }
+
+      /* Navigation Links Inside the Screen */
+      .tv-nav {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.9rem;
+      }
+
+      .tv-nav a {
+        color: #fff6e5;
+        text-decoration: none;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        text-shadow: 2px 2px 0px #591804;
+        transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+        display: inline-block;
+      }
+
+      /* Pop-Up Enlarge Effect on Hover */
+      .tv-nav a:hover {
+        transform: scale(1.28);
+        color: #fef08a;
+        text-shadow: 3px 3px 0px #3b0d00;
+      }
+
+      /* Faded Cobalt-Blue Retro TV Base & Feet */
+      .tv-stand {
+        width: 92%;
+        height: 20px;
+        background: linear-gradient(180deg, #6b88be 0%, #4e699c 100%);
+        border: 3px solid #3c527a;
+        border-radius: 8px;
+        margin-top: -2px;
+        box-shadow: 0 10px 20px rgba(45, 58, 84, 0.25);
+      }
+
+      .tv-feet {
+        width: 82%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 18px;
+      }
+
+      .tv-foot {
+        width: 26px;
+        height: 12px;
+        background: #465f8f;
+        border-radius: 0 0 6px 6px;
+      }
+
+      /* Minimal Bottom Copyright */
+      footer {
+        font-family: "VT323", monospace;
+        font-size: 1.05rem;
+        color: #5c4d49;
+        letter-spacing: 0.04em;
+        text-align: center;
+        padding-top: 1.5rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="tv-wrapper">
+      <div class="antennas">
+        <div class="antenna-left"></div>
+        <div class="antenna-right"></div>
+      </div>
+
+      <div class="tv-cabinet">
+        <div class="tv-screen">
+          <!-- Horizontal Elliptical Photo (Swap to <video> whenever ready) -->
+          <img
+            class="oval-media"
+            src="/IMG_1796.jpeg"
+            alt="blur archives"
+          />
+
+          <!-- Only the 4 Requested Page Links -->
+          <nav class="tv-nav" aria-label="Main sections">
+            <a href="/">blur archive</a>
+            <a href="/blog">articles</a>
+            <a href="/projects">sketches</a>
+            <a href="/market">market</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="tv-stand"></div>
+      <div class="tv-feet">
+        <div class="tv-foot"></div>
+        <div class="tv-foot"></div>
+      </div>
+    </div>
+
+    <footer>© 2026 . All rights reserved.</footer>
+
+    <script is:inline>
+      const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
+      const gem2 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23fde047' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23ffffff'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23facc15'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fef9c3'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto`;
+      let shine = false;
+      setInterval(() => {
+        shine = !shine;
+        document.body.style.setProperty("cursor", shine ? gem2 : gem1, "important");
+      }, 450);
+    </script>
+  </body>
+</html>
