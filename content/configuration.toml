@@ -52,7 +52,7 @@ noArticles = "No articles found."
 noProjects = "No projects found."
 
 [_.menu]
-home = "/"
+blur archive = "/"
 visuals = "/visuals" 
 blog = "/blog"
 sketches = "/sketches"
