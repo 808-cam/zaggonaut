@@ -1,6 +1,5 @@
 ---
 import { getConfigurationCollection } from "../lib/utils";
-import "../styles/global.css";
 
 const { data: config } = await getConfigurationCollection();
 ---
@@ -146,7 +145,7 @@ const { data: config } = await getConfigurationCollection();
         pointer-events: none;
       }
 
-      /* Horizontal Elliptical Media Frame */
+      /* Borderless Horizontal Elliptical Media Frame */
       .oval-media {
         position: relative;
         z-index: 2;
@@ -154,8 +153,8 @@ const { data: config } = await getConfigurationCollection();
         height: 145px;
         border-radius: 50%;
         object-fit: cover;
-        border: 3px solid rgba(255, 238, 204, 0.75);
-        box-shadow: 0 8px 20px rgba(48, 12, 0, 0.45);
+        border: none;
+        outline: none;
         margin-bottom: 1.75rem;
         display: block;
       }
@@ -233,14 +232,12 @@ const { data: config } = await getConfigurationCollection();
 
       <div class="tv-cabinet">
         <div class="tv-screen">
-          <!-- Horizontal Elliptical Photo (Swap to <video> whenever ready) -->
           <img
             class="oval-media"
             src="/IMG_1796.jpeg"
             alt="blur archives"
           />
 
-          <!-- Only the 4 Requested Page Links -->
           <nav class="tv-nav" aria-label="Main sections">
             <a href="/">blur archive</a>
             <a href="/blog">articles</a>
